@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Exo+2:wght@400;600&display=swap');
+@import "tailwindcss";
+
+/* Dark theme: neon night */
+:root {
+  color-scheme: dark;
+  --page: #0a0913;
+  --surface: rgb(24 24 48 / 0.65);
+  --ink: #eaf6ff;
+  --muted: #aab3ca;
+  --accent: #fcee0a;
+  --secondary: #00e5ff;
+  --line: rgb(0 229 255 / 0.22);
+  --neon: #ff2a6d;
+  --haze: #ff7a18;
+}
+
+/* Light theme: Night City by day */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #edf2ff;
+  --surface: #ffffff;
+  --ink: #0b0b1a;
+  --muted: #343b57;
+  --accent: #d1005d;
+  --secondary: #0047c2;
+  --line: rgb(0 71 194 / 0.3);
+  --neon: #ff0a78;
+  --haze: #00c8f0;
+}
+
+/* Makes classes such as bg-page and text-accent available */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-secondary: var(--secondary);
+  --color-line: var(--line);
+  --font-display: "Chakra Petch", sans-serif;
+  --font-body: "Exo 2", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* City haze: magenta and orange glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(60rem 40rem at 90% 0%, color-mix(in srgb, var(--neon) 20%, transparent), transparent 70%),
+    radial-gradient(50rem 35rem at 0% 100%, color-mix(in srgb, var(--haze) 16%, transparent), transparent 70%);
+}
+
+/* Faint technical grid */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.25;
+}
+
+/* Glass, only on floating bars */
+header, [role="group"] { backdrop-filter: blur(14px); }
+header { box-shadow: 0 1px 14px color-mix(in srgb, var(--secondary) 25%, transparent); }
+
+/* Light theme: solid yellow top bar with black text */
+:root[data-theme="light"] header {
+  background: #fcee0a;
+  border-bottom: 3px solid #0b0b1a;
+}
+:root[data-theme="light"] header a { color: #0b0b1a; }
+:root[data-theme="light"] header a[aria-current] {
+  text-decoration: underline 3px #d1005d;
+  text-underline-offset: 6px;
+}
+:root[data-theme="light"] header button { border-color: #0b0b1a; }
+
+/* Headings stay sharp, with a short glitch every few seconds */
+@media (prefers-reduced-motion: no-preference) {
+  h1 { animation: glitch 5s steps(1) infinite; }
+}
+
+@keyframes glitch {
+  0%, 90%, 100% { text-shadow: none; transform: none; }
+  91% { text-shadow: 4px 0 var(--neon), -4px 0 var(--secondary); transform: translateX(-3px); }
+  93% { text-shadow: -3px 0 var(--neon), 3px 0 var(--secondary); transform: translateX(3px) skewX(-6deg); }
+  95% { text-shadow: 2px 2px var(--neon), -2px -2px var(--secondary); transform: none; }
+  97% { text-shadow: none; }
+}
+
+main h2::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  margin-top: 0.5rem;
+  background: var(--neon);
+  box-shadow: 0 0 12px var(--neon);
+}
+
+/* Cut corners on main buttons */
+a.bg-accent, button.bg-accent {
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+a.bg-accent:focus-visible, button.bg-accent:focus-visible { clip-path: none; }
+
+article img, article .aspect-video, main li > .aspect-video {
+  border: 1px solid var(--line);
+}
+main li > .aspect-video:hover {
+  border-color: var(--secondary);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--secondary) 45%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Smaller headline on narrow phones */
+@media (max-width: 480px) {
+  h1 { font-size: 2.5rem; }
+}
+
+/* Motion, only for people who have not asked to reduce it */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  body { transition: background-color 0.3s, color 0.3s; }
+  a, button { transition: color 0.2s, border-color 0.2s, transform 0.2s; }
+  button:active { transform: scale(0.96); }
+
+  @supports (animation-timeline: view()) {
+    main section h2 {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Build and Measure views */
+html:is([data-layer="build"], [data-layer="measure"]) [data-name] {
+  outline: 1px dashed var(--secondary);
+  outline-offset: -1px;
+}
+
+html:is([data-layer="build"], [data-layer="measure"]) [data-name]::before {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  color: var(--secondary);
+  font-size: 0.9rem;
+}
+
+html[data-layer="build"] [data-name]::before {
+  content: "<" attr(data-name) " />  src/components/sections/" attr(data-name) ".tsx";
+  white-space: pre-wrap;
+  font-family: ui-monospace, monospace;
+}
+
+html[data-layer="measure"] [data-name]::before {
+  content: "Goal: " attr(data-goal);
+}
+
+html[data-layer="build"] [data-name] :is(h1, h2, h3, p, a, li) {
+  outline: 1px dotted var(--line);
+}
