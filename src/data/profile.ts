@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Ahom Jawadur Rahman',
-  monogram: 'AJR',
+  monogram: 'Ahom',
   location: 'Sylhet, Bangladesh',
   headline: 'I design, build and market digital products.',
   intro:

@@ -11,7 +11,6 @@ import Games from './components/sections/Games'
 import Hero from './components/sections/Hero'
 import Projects from './components/sections/Projects'
 import Skills from './components/sections/Skills'
-import LayerSwitch from './components/ui/LayerSwitch'
 
 function App() {
   const [hash, setHash] = useState(window.location.hash)
@@ -75,8 +74,6 @@ function App() {
             <div data-name="Contact" data-goal="Make it easy to email me.">
               <Contact />
             </div>
-            <div className="h-20" />
-            <LayerSwitch />
           </>
         )}
       </main>

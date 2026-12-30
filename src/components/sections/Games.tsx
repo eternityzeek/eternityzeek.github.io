@@ -27,14 +27,27 @@ function Logo({ name, src }: { name: string; src: string }) {
     )
   }
 
+  const url = `${import.meta.env.BASE_URL}${src}.${formats[attempt]}`
+
   return (
-    <img
-      src={`${import.meta.env.BASE_URL}${src}.${formats[attempt]}`}
-      alt=""
-      loading="lazy"
-      onError={() => setAttempt(attempt + 1)}
-      className="absolute inset-0 h-full w-full object-contain p-3"
-    />
+    <>
+      {/* A blurred copy fills the tile, so there are no empty white gaps */}
+      <img
+        src={url}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-xl"
+      />
+      {/* The full image sits on top, never cropped */}
+      <img
+        src={url}
+        alt=""
+        loading="lazy"
+        onError={() => setAttempt(attempt + 1)}
+        className="absolute inset-0 h-full w-full object-contain"
+      />
+    </>
   )
 }
 
@@ -151,7 +164,7 @@ export default function Games() {
       <ul className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
         {shown.map((game) => (
           <li key={game.id}>
-            <div className="relative flex aspect-video items-center justify-center bg-surface">
+            <div className="game-tile relative flex aspect-video items-center justify-center overflow-hidden bg-surface">
               <Logo name={game.name} src={game.logo} />
             </div>
             <p className="mt-2 leading-snug">{game.name}</p>

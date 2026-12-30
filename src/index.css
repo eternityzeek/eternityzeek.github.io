@@ -185,3 +185,24 @@ html[data-layer="measure"] [data-name]::before {
 html[data-layer="build"] [data-name] :is(h1, h2, h3, p, a, li) {
   outline: 1px dotted var(--line);
 }
+/* Game tiles: lift on mouse, press on touch */
+.game-tile { transition: transform 0.2s; }
+@media (hover: hover) {
+  .game-tile:hover { transform: scale(1.08); z-index: 1; }
+}
+.game-tile:active { transform: scale(0.95); }
+
+/* Tiles pop in while scrolling, including on phones */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main li:has(> .game-tile) {
+      animation: pop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+@keyframes pop {
+  from { opacity: 0.3; transform: scale(0.85); }
+  to { opacity: 1; transform: none; }
+}

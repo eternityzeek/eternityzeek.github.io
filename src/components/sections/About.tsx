@@ -1,8 +1,10 @@
+import { BrainCircuit, RefreshCw, Rocket, Users } from 'lucide-react'
+
 const interests = [
-  'Human behaviour in digital technology',
-  'Artificial intelligence in everyday applications',
-  'Technology-driven entrepreneurship',
-  'Digital transformation in business',
+  { icon: Users, title: 'Human behaviour in digital technology' },
+  { icon: BrainCircuit, title: 'Artificial intelligence in everyday applications' },
+  { icon: Rocket, title: 'Technology-driven entrepreneurship' },
+  { icon: RefreshCw, title: 'Digital transformation in business' },
 ]
 
 export default function About() {
@@ -32,17 +34,23 @@ export default function About() {
           analysis.
         </p>
         <p>
-          I’m now looking for opportunities where software,
+          I’m now looking for further academic opportunities where software,
           digital products and technology-driven business meet.
         </p>
 
         <h3 className="pt-4 font-display text-xl font-bold text-ink">
           Areas of interest
         </h3>
-        <ul className="grid gap-x-8 sm:grid-cols-2">
-          {interests.map((interest) => (
-            <li key={interest} className="border-t border-line py-3">
-              {interest}
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {interests.map(({ icon: Icon, title }) => (
+            <li
+              key={title}
+              className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 transition-transform hover:-translate-y-1"
+            >
+              <span className="rounded-full border border-secondary p-3 text-secondary">
+                <Icon size={24} aria-hidden="true" />
+              </span>
+              <span className="leading-snug text-ink">{title}</span>
             </li>
           ))}
         </ul>
