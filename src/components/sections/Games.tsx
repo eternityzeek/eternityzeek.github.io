@@ -111,6 +111,10 @@ export default function Games() {
   return (
     <section className="py-16">
       <h1 className="font-display text-5xl font-bold">Games I’ve played</h1>
+      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+        My personal gaming archive: the games I’ve played throughout my life,
+        including the ones I competed in as an esports player.
+      </p>
 
       <input
         type="search"

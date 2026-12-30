@@ -1,5 +1,10 @@
 import { BrainCircuit, RefreshCw, Rocket, Users } from 'lucide-react'
 
+const focus = [
+  { label: 'Main focus', title: 'Digital marketing', text: 'Paid campaigns, SEO, content and performance reporting.' },
+  { label: 'Second focus', title: 'UX design', text: 'Wireframes, prototypes and clear, easy-to-use interfaces.' },
+]
+
 const interests = [
   { icon: Users, title: 'Human behaviour in digital technology' },
   { icon: BrainCircuit, title: 'Artificial intelligence in everyday applications' },
@@ -15,27 +20,31 @@ export default function About() {
     >
       <h2 className="font-display text-4xl font-bold">About</h2>
 
-      <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-muted">
+      <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-muted">
         <p className="text-2xl leading-relaxed text-ink">
-          I’m Ahom, a software engineering graduate from Sylhet. I like
-          understanding both how a digital product is made and how it reaches
-          people.
+          I’m Ahom, a digital marketer who also designs user experiences.
+        </p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {focus.map((item) => (
+            <div key={item.title} className="lift border border-line border-t-4 border-t-accent bg-surface p-5">
+              <p className="text-sm text-secondary">{item.label}</p>
+              <h3 className="mt-1 font-display text-2xl font-bold text-ink">{item.title}</h3>
+              <p className="mt-2 text-base">{item.text}</p>
+            </div>
+          ))}
+        </div>
+        <p>
+          I have run Google Ads and Meta Ads campaigns, written SEO content and
+          worked on websites for international education brands.
         </p>
         <p>
-          At Metropolitan University I built front-end and mobile development
-          skills alongside UI/UX design. My projects include a habit tracker
-          built with Flutter and Firebase, an e-commerce app and interface
-          designs in Figma.
+          My software engineering degree from Metropolitan University gives me
+          the technical side: front-end and mobile projects, and a research
+          assistant role built on surveys and data analysis.
         </p>
         <p>
-          I have also worked on the reach side: SEO, paid campaigns on Google
-          and Meta, and website content for international education brands. As a
-          research assistant, I worked on policy research, surveys and data
-          analysis.
-        </p>
-        <p>
-          I’m now looking for further academic opportunities where software,
-          digital products and technology-driven business meet.
+          I’m looking for professional and further academic opportunities where
+          marketing, user experience and technology meet.
         </p>
 
         <h3 className="pt-4 font-display text-xl font-bold text-ink">
@@ -45,7 +54,7 @@ export default function About() {
           {interests.map(({ icon: Icon, title }) => (
             <li
               key={title}
-              className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 transition-transform hover:-translate-y-1"
+              className="lift flex items-center gap-4 rounded-2xl border border-line bg-surface p-5"
             >
               <span className="rounded-full border border-secondary p-3 text-secondary">
                 <Icon size={24} aria-hidden="true" />

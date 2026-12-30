@@ -2,9 +2,11 @@ export const profile = {
   name: 'Ahom Jawadur Rahman',
   monogram: 'Ahom',
   location: 'Sylhet, Bangladesh',
-  headline: 'I design, build and market digital products.',
+  role: 'Digital Marketer and UX Designer',
+  headline: 'Digital marketing with a UX designer’s eye.',
   intro:
-    'Software engineering graduate from Metropolitan University, with experience in digital marketing and research. I’m interested in where software, design and digital business meet.',
+    'I plan paid campaigns, improve how websites get found and design interfaces that are easy to use. My software engineering degree helps me understand what happens behind the screen.',
+  highlights: ['Google Ads, Meta Ads and SEO', 'UI/UX design in Figma', 'BSc in Software Engineering'],
   email: 'ahomjawad.work@gmail.com',
   linkedin: 'https://www.linkedin.com/in/eternityzeek/',
   github: 'https://github.com/eternityzeek',

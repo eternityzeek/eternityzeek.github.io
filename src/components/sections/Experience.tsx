@@ -38,22 +38,25 @@ const jobs = [
 
 export default function Experience() {
   return (
-    <section
-      id="experience"
-      className="grid scroll-mt-16 gap-8 border-b border-line py-20 md:grid-cols-[1fr_2fr]"
-    >
+    <section id="experience" className="scroll-mt-16 border-b border-line py-20">
       <h2 className="font-display text-4xl font-bold">Experience</h2>
 
-      <ol className="border-l border-line">
+      <ol className="mt-10 space-y-6">
         {jobs.map((job) => (
-          <li key={job.company} className="relative pb-12 pl-8 last:pb-0">
-            <span className="absolute -left-1.5 top-2 h-3 w-3 rounded-full bg-accent" />
-            <p className="text-secondary">{job.period}</p>
-            <h3 className="mt-1 font-display text-2xl font-bold">{job.role}</h3>
-            <p className="text-lg">{job.company}</p>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-muted">
+          <li key={job.company} className="lift border border-line border-l-4 border-l-accent bg-surface p-6 md:p-8">
+            <div className="flex flex-col items-start gap-3 md:flex-row md:justify-between">
+              <div>
+                <h3 className="font-display text-2xl font-bold">{job.role}</h3>
+                <p className="text-lg text-secondary">{job.company}</p>
+              </div>
+              <p className="border border-line px-3 py-1 text-sm">{job.period}</p>
+            </div>
+            <ul className="mt-5 grid gap-x-10 gap-y-3 text-lg leading-relaxed text-muted lg:grid-cols-2">
               {job.points.map((point) => (
-                <li key={point}>{point}</li>
+                <li key={point} className="flex gap-3">
+                  <span className="mt-3 h-1.5 w-1.5 shrink-0 bg-secondary" aria-hidden="true" />
+                  {point}
+                </li>
               ))}
             </ul>
           </li>

@@ -1,0 +1,43 @@
+/* Wider layout on desktop. Phones and tablets are unaffected. */
+@theme {
+  --container-6xl: 84rem;
+}
+
+/* Card hover and touch feedback */
+.lift { transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+
+/* Game cards with more depth */
+main li:has(> .game-tile) {
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--page) 80%, var(--secondary) 6%);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.28);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+:root[data-theme="light"] main li:has(> .game-tile) {
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgb(0 40 120 / 0.14);
+}
+
+#leadership li, #education li, main article { transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--secondary) 22%, transparent);
+  }
+  main li:has(> .game-tile):hover, #leadership li:hover, main article:hover {
+    border-color: var(--secondary);
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--secondary) 28%, transparent);
+  }
+  #education li:hover { background: var(--surface); }
+}
+.lift:active { transform: scale(0.99); }
+
+/* Phones */
+@media (max-width: 640px) {
+  main section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  main h2 { font-size: 2rem; }
+  main article a { padding-block: 0.5rem; }
+  main li:has(> .game-tile) { padding: 0.4rem; }
+}
