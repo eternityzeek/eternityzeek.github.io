@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Exo+2:wght@400;600&display=swap');
 @import "tailwindcss";
+@import "./polish.css";
 
 /* Dark theme: neon night */
 :root {
