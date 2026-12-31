@@ -1,0 +1,26 @@
+@property --shown { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+.cs { border: 1px solid var(--secondary); box-shadow: 0 30px 80px -40px var(--secondary); }
+.cs-ring { --size: 4.5rem; width: var(--size); height: var(--size); border-radius: 50%; display: grid; place-items: center; position: relative;
+  background: conic-gradient(var(--secondary) calc(var(--shown) * 1%), var(--line) 0); }
+.cs-ring::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--page); }
+.cs-ring span { position: relative; display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.cs-ring strong { font-family: var(--font-display); font-size: 1.25rem; }
+.cs-big { --size: 10rem; }
+.cs-big strong { font-size: 3rem; }
+.cs-seen .cs-ring { animation: cs-fill 1.2s ease-out forwards; }
+@keyframes cs-fill { from { --shown: 0; } to { --shown: var(--v); } }
+.cs-bar { display: block; height: 100%; transform: scaleX(0); transform-origin: left; transition: transform 1s ease-out; }
+.cs-seen .cs-bar { transform: scaleX(1); }
+.cs-button { transition: transform 0.2s; }
+.cs-button:hover { transform: translateY(-3px); }
+
+@media (prefers-reduced-motion: no-preference) { .cs-title { animation: glitch 5s steps(1) infinite; } }
+@media (prefers-reduced-motion: reduce) {
+  .cs-seen .cs-ring { animation-duration: 0.01s; }
+  .cs-bar, .cs-button { transition: none; }
+}
+
+/* Habit Tracker phone frame */
+.ht-phone { width: min(17rem, 100%); aspect-ratio: 9 / 19.5; margin-inline: auto; padding: 0.5rem; border-radius: 2.5rem; background: #000; border: 2px solid var(--secondary); }
+.ht-phone img { width: 100%; height: 100%; object-fit: fill; border-radius: 2rem; }
