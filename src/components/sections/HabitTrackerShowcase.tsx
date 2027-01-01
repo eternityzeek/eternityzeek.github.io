@@ -20,10 +20,11 @@ const story = [
 
 export default function HabitTrackerShowcase() {
   const [active, setActive] = useState(screens[0])
+  const [show, setShow] = useState(false)
   return (
     <div className="cs mt-12 bg-surface">
-      <div className="grid gap-10 p-6 md:p-10 lg:grid-cols-2 lg:items-center">
-        <div className="lg:order-2">
+      <div className="grid gap-10 p-6 md:p-10">
+        <div>
           <p className="text-sm font-semibold text-secondary">Featured project · Personal</p>
           <h3 className="cs-title mt-3 font-display text-4xl font-bold md:text-6xl">Habit Tracker</h3>
           <p className="mt-5 text-xl leading-relaxed text-muted">
@@ -33,12 +34,15 @@ export default function HabitTrackerShowcase() {
             {stack.map((item) => <li key={item} className="border border-line px-3 py-1 text-sm text-secondary">{item}</li>)}
           </ul>
           <div className="mt-8 flex flex-wrap gap-4">
+            <button type="button" onClick={() => setShow(!show)} aria-expanded={show} className="cs-button cursor-pointer border-2 border-accent px-7 py-3 font-display font-bold text-accent">
+              {show ? 'Hide app screens' : 'View app screens'}
+            </button>
             <a href="https://github.com/eternityzeek/Habit-Tracker-Flutter-App" target="_blank" rel="noreferrer" className="cs-button bg-accent px-7 py-3 font-display font-bold text-page">View code</a>
             <a href="https://www.behance.net/gallery/234089903/Habit-Tracker-App-Flutter-Firebase" target="_blank" rel="noreferrer" className="cs-button border-2 border-secondary px-7 py-3 font-display font-bold">View on Behance</a>
           </div>
         </div>
 
-        <div className="border border-line p-5 md:p-7">
+        {show && <div className="border border-line p-5 md:p-7">
           <div className="ht-phone">
             <img key={active.file} src={`${import.meta.env.BASE_URL}images/habit/${active.file}.webp`} alt={active.alt} />
           </div>
@@ -50,7 +54,7 @@ export default function HabitTrackerShowcase() {
               </button>
             ))}
           </div>
-        </div>
+        </div>}
       </div>
 
       <dl className="grid grid-cols-2 border-y border-line md:grid-cols-4">

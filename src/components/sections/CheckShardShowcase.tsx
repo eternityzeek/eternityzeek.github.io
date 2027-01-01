@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import './showcase.css'
 
 // Real results from a CheckShard audit on 1 January 2027
@@ -16,20 +16,11 @@ const story = [
 const ring = (value: number) => ({ '--v': value }) as CSSProperties
 
 export default function CheckShardShowcase() {
-  const panel = useRef<HTMLDivElement>(null)
-  const [seen, setSeen] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setSeen(true); observer.disconnect() }
-    }, { threshold: 0.25 })
-    if (panel.current) observer.observe(panel.current)
-    return () => observer.disconnect()
-  }, [])
+  const [show, setShow] = useState(false)
 
   return (
     <div className="cs mt-12 bg-surface">
-      <div className="grid gap-10 p-6 md:p-10 lg:grid-cols-2 lg:items-center">
+      <div className="grid gap-10 p-6 md:p-10">
         <div>
           <p className="text-sm font-semibold text-secondary">Featured project</p>
           <div className="mt-3 flex items-center gap-4">
@@ -46,12 +37,15 @@ export default function CheckShardShowcase() {
             {stack.map((item) => <li key={item} className="border border-line px-3 py-1 text-sm text-secondary">{item}</li>)}
           </ul>
           <div className="mt-8 flex flex-wrap gap-4">
+            <button type="button" onClick={() => setShow(!show)} aria-expanded={show} className="cs-button cursor-pointer border-2 border-accent px-7 py-3 font-display font-bold text-accent">
+              {show ? 'Hide sample audit' : 'View sample audit'}
+            </button>
             <a href="https://checkshard.vercel.app/" target="_blank" rel="noreferrer" className="cs-button bg-accent px-7 py-3 font-display font-bold text-page">Try it live</a>
             <a href="https://github.com/eternityzeek/checkshard" target="_blank" rel="noreferrer" className="cs-button border-2 border-secondary px-7 py-3 font-display font-bold">View code</a>
           </div>
         </div>
 
-        <div ref={panel} className={`border border-line p-5 md:p-7 ${seen ? 'cs-seen' : ''}`}>
+        {show && <div className="cs-seen border border-line p-5 md:p-7">
           <p className="text-sm text-muted">Sample audit: a university website, 50 pages</p>
           <div className="mt-5 flex justify-center">
             <div className="cs-ring cs-big" style={ring(84)}><span><strong>84</strong>Overall</span></div>
@@ -72,7 +66,7 @@ export default function CheckShardShowcase() {
               </li>
             ))}
           </ul>
-        </div>
+        </div>}
       </div>
 
       <dl className="grid grid-cols-2 border-y border-line md:grid-cols-4">
